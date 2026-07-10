@@ -223,6 +223,69 @@ export namespace PathUtils {
         return existingFile ? path.join(dirName, existingFile) : undefined;
     }
 
+    /**
+     * Some mod archives wrap the game's mod directory (e.g. `Data`) inside one or
+     * more parent folders (such as `<ArchiveName>/Data/...`). Given the recursive
+     * list of files/folders in the extracted mod, this locates the shallowest path
+     * whose trailing segment(s) match `modDirRelName` and returns the relative path
+     * to it, so the wrapper folder(s) can be stripped during deployment. Matching is
+     * case-insensitive so `data` is found on case-sensitive filesystems.
+     *
+     * @return The relative path to the nested mod dir, or `undefined` if none found.
+     */
+    export function findNestedModSubdirRoot(
+        modImportPath: string,
+        modFilePaths: string[],
+        modDirRelName: string
+    ): string | undefined {
+        const targetSegments = modDirRelName
+            .split(/[\\/]/)
+            .filter(segment => segment.length > 0)
+            .map(segment => segment.toLowerCase());
+
+        if (targetSegments.length === 0) {
+            return undefined;
+        }
+
+        let bestMatch: string | undefined;
+        let bestDepth = Infinity;
+
+        for (const rawPath of modFilePaths) {
+            const segments = rawPath.split(/[\\/]/).filter(segment => segment.length > 0);
+
+            // Look for `targetSegments` occurring as a sub-sequence within the path
+            for (let i = 0; i + targetSegments.length <= segments.length; ++i) {
+                const matches = targetSegments.every(
+                    (target, j) => segments[i + j].toLowerCase() === target
+                );
+
+                if (!matches) {
+                    continue;
+                }
+
+                // Candidate root is the path up to and including the mod dir
+                const candidateSegments = segments.slice(0, i + targetSegments.length);
+                const depth = candidateSegments.length;
+
+                // Only consider nested matches (top-level is handled by the caller)
+                // and prefer the shallowest one found
+                if (depth > targetSegments.length && depth < bestDepth) {
+                    const candidate = candidateSegments.join(path.sep);
+                    const candidatePath = path.join(modImportPath, candidate);
+
+                    if (fs.existsSync(candidatePath) && fs.lstatSync(candidatePath).isDirectory()) {
+                        bestMatch = candidate;
+                        bestDepth = depth;
+                    }
+                }
+
+                break;
+            }
+        }
+
+        return bestMatch;
+    }
+
     export function normalizeModDirPath(dirPath: string): string {
         return dirPath
             .split(path.sep)

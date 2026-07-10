@@ -227,6 +227,15 @@ export class ProfileModManager {
             if (!modDirRelName.startsWith(".") && !path.isAbsolute(modDirRelName)) {
                 if (fs.existsSync(path.join(modImportPath, modDirRelName))) {
                     foundModSubdirRoot = modDirRelName;
+                } else {
+                    // Some archives wrap the mod dir inside one or more parent folders
+                    // (e.g. `<ArchiveName>/Data/...`). Search for the mod dir nested
+                    // within the archive so the wrapper folder(s) can be stripped.
+                    foundModSubdirRoot = PathUtils.findNestedModSubdirRoot(
+                        modImportPath,
+                        modFilePaths,
+                        modDirRelName
+                    ) ?? "";
                 }
             }
         }
