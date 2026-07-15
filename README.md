@@ -2,6 +2,7 @@
 
 > **This is a fork of [lVlyke/stellar-mod-loader](https://github.com/lVlyke/stellar-mod-loader).**
 > Additional changes in this fork:
+> - Built-in support for **Cyberpunk 2077**
 > - Global **Profiles Directory** setting in App Preferences (no more per-profile root path overrides)
 > - Bundled ALSA version wrapper to eliminate startup warnings on Arch Linux and other non-Ubuntu distributions
 
