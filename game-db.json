@@ -826,5 +826,76 @@
             "StarfieldCustom.ini",
             "StarfieldPrefs.ini"
         ]
+    },
+    "cyberpunk_2077": {
+        "title": "Cyberpunk 2077",
+        "bkgColor": "#fcee0a",
+        "fgColor": "#000000",
+        "installations": [
+            {
+                "steamId": ["1091500"],
+                "rootDir": "%PROGRAMFILES%\\Steam\\steamapps\\common\\Cyberpunk 2077",
+                "modDir": ".",
+                "configFilePath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077",
+                "saveFolderPath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077"
+            },
+            {
+                "steamId": ["1091500"],
+                "rootDir": "%PROGRAMFILES(X86)%\\Steam\\steamapps\\common\\Cyberpunk 2077",
+                "modDir": ".",
+                "configFilePath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077",
+                "saveFolderPath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077"
+            },
+            {
+                "rootDir": "%PROGRAMFILES(X86)%\\GOG Galaxy\\Games\\Cyberpunk 2077",
+                "modDir": ".",
+                "configFilePath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077",
+                "saveFolderPath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077"
+            },
+            {
+                "rootDir": "C:\\GOG Games\\Cyberpunk 2077",
+                "modDir": ".",
+                "configFilePath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077",
+                "saveFolderPath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077"
+            },
+            {
+                "rootDir": "%PROGRAMFILES%\\Epic Games\\Cyberpunk2077",
+                "modDir": ".",
+                "configFilePath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077",
+                "saveFolderPath": "%USERPROFILE%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077"
+            },
+            {
+                "steamId": ["1091500"],
+                "rootDir": "~/.local/share/Steam/steamapps/common/Cyberpunk 2077",
+                "modDir": ".",
+                "configFilePath": "$/pfx/drive_c/users/steamuser/Saved Games/CD Projekt Red/Cyberpunk 2077",
+                "saveFolderPath": "$/pfx/drive_c/users/steamuser/Saved Games/CD Projekt Red/Cyberpunk 2077"
+            }
+        ],
+        "multipleDataRoots": true,
+        "gameBinary": ["bin/x64/Cyberpunk2077.exe", "REDprelauncher.exe"],
+        "pluginFormats": [],
+        "saveFormats": ["dat"],
+        "requireExternalPlugins": false,
+        "scriptExtenders": [
+            {
+                "name": "RED4ext",
+                "binaries": ["bin/x64/winmm.dll", "red4ext/RED4ext.dll"],
+                "modPaths": ["red4ext/plugins"]
+            },
+            {
+                "name": "Cyber Engine Tweaks",
+                "binaries": ["bin/x64/plugins/cyber_engine_tweaks.asi"],
+                "modPaths": ["bin/x64/plugins/cyber_engine_tweaks/mods"]
+            },
+            {
+                "name": "redscript",
+                "binaries": ["engine/tools/scc.exe"],
+                "modPaths": ["r6/scripts"]
+            }
+        ],
+        "gameConfigFiles": [
+            "UserSettings.json"
+        ]
     }
 }

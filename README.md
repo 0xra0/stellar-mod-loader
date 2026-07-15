@@ -30,6 +30,7 @@ Releases can be found here:
 # Supported Games
 Stellar currently has built-in support the following games:
 
+* **Cyberpunk 2077**
 * **Elder Scrolls IV: Oblivion**
 * **Elder Scrolls IV: Oblivion Remastered**
 * **Elder Scrolls V: Skyrim LE**
@@ -573,6 +574,41 @@ bEnableMessageOfTheDay=0
 [Display]
 sPhotoModeFolder=Photos
 ```
+
+### (Cyberpunk 2077) Setting up and modding
+
+Cyberpunk 2077 uses a different mod structure than Bethesda games. Unlike Starfield, mods are **not** deployed to a `Data` folder and the game does not use a `plugins.txt` load order. Instead, mods are deployed directly to the game's root installation directory, spread across several subfolders depending on the mod type:
+
+* `archive\pc\mod` — `.archive` mods (loose files or REDmod-independent packs)
+* `mods` — REDmod-format mods
+* `r6\scripts` — redscript mods
+* `r6\tweaks` — TweakXL tweaks
+* `bin\x64\plugins` — RED4ext / Cyber Engine Tweaks plugins
+* `red4ext\plugins` — RED4ext plugins
+
+Because of this, when creating a Cyberpunk 2077 profile the **Game Data Directory** should be set to the game's **root installation directory** (the same path as the **Game Root Directory**, or `.`). Stellar will deploy each mod's files into the appropriate subfolders.
+
+Most script/gameplay mods depend on one or more of the following frameworks, which should be installed first (they can be added as regular mods or root mods in Stellar):
+
+* **RED4ext** — native code loader
+* **Cyber Engine Tweaks (CET)** — Lua modding framework and console
+* **redscript** — script compiler
+* **ArchiveXL** / **TweakXL** — resource and tweak loaders
+
+Stellar detects when a mod requires one of these frameworks and will warn you if the active profile does not appear to have it installed.
+
+#### (Cyberpunk 2077) REDmod-format mods
+
+Mods installed to the `mods` folder use the official **REDmod** system, which requires an extra deployment step to generate the mod load order. To load these mods, either launch the game with the `-modded` argument or run the REDmod deploy tool (`tools\redmod\bin\redMod.exe deploy`). You can add `-modded` as a launch argument by creating a [custom action](#custom-actions) in Stellar.
+
+Mods installed to `archive\pc\mod` (the classic `.archive` location) load automatically and do **not** require the `-modded` argument.
+
+#### (Cyberpunk 2077) My mods are not loading
+
+* Make sure any required frameworks (**RED4ext**, **Cyber Engine Tweaks**, **redscript**, etc.) are installed and enabled.
+* Confirm your **Game Data Directory** is set to the game's root installation directory so mod files land in the correct subfolders.
+* If you are using REDmod-format mods (in the `mods` folder), make sure the game is launched with the `-modded` argument or that REDmod has been deployed (see above).
+* **(Linux)** Enable [**Normalize mod file paths**](#normalize-mod-file-paths) for the profile, as many Cyberpunk mods use mixed casing that can break on case-sensitive file systems.
 
 ## Report an issue
 
