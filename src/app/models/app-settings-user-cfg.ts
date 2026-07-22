@@ -8,6 +8,7 @@ export interface AppSettingsUserCfg {
     verifyProfileOnStart: boolean;
     checkLatestVersionOnStart?: boolean;
     steamInstallationDir?: string;
+    lootInstallationPath?: string;
     logPanelEnabled?: boolean;
     customGameDb?: GameDatabase;
     lastSteamUserId?: string;

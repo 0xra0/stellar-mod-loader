@@ -178,6 +178,24 @@
                             @case ("plugins") {
                                 <!-- Plugin List Controls -->
                                 <span id="plugin-list-actions" class="select-header-buttons">
+                                    @if (isLootGameSupported) {
+                                        <button mat-icon-button
+                                                color="accent"
+                                                [matTooltip]="lootSortTooltip"
+                                                [disabled]="!canSortPluginsWithLoot"
+                                                (click)="profileManager.sortActivePluginsWithLoot()">
+                                            <mat-icon>sort</mat-icon>
+                                        </button>
+
+                                        <button mat-icon-button
+                                                color="accent"
+                                                matTooltip="Open LOOT"
+                                                [disabled]="!lootInstallation?.found"
+                                                (click)="profileManager.launchLoot()">
+                                            <mat-icon>rule</mat-icon>
+                                        </button>
+                                    }
+
                                     <button mat-icon-button
                                             class="with-menu"
                                             color="accent"

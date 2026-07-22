@@ -12,6 +12,7 @@ import {
     filter,
     finalize,
     map,
+    shareReplay,
     skip,
     switchMap,
     take,
@@ -55,6 +56,7 @@ import { ModSection } from "../models/mod-section";
 import { GameInstallation } from "../models/game-installation";
 import { ModOverwriteFiles } from "../models/mod-overwrite-files";
 import { AppAddGameActionToSteamDialog } from "../modals/add-game-action-to-steam-dialog";
+import { LootInstallationInfo } from "../models/loot-installation-info";
 
 @Injectable({ providedIn: "root" })
 export class ProfileManager implements OnDestroy {
@@ -71,6 +73,8 @@ export class ProfileManager implements OnDestroy {
     public readonly activeGameDetails$: Observable<GameDetails | undefined>;
     public readonly activeGameAction$: Observable<GameAction | undefined>;
     public readonly isPluginsEnabled$: Observable<boolean>;
+    public readonly lootInstallation$: Observable<LootInstallationInfo>;
+    public readonly isLootGameSupported$: Observable<boolean>;
 
     constructor(
         private readonly messageHandler: AppMessageHandler,
@@ -86,6 +90,19 @@ export class ProfileManager implements OnDestroy {
         this.activeGameDetails$ = store.select(AppState.getActiveGameDetails);
         this.activeGameAction$ = store.select(ActiveProfileState.getActiveGameAction);
         this.isPluginsEnabled$ = store.select(AppState.isPluginsEnabled);
+
+        // Re-resolve the LOOT installation whenever the configured LOOT path changes
+        this.lootInstallation$ = this.appState$.pipe(
+            map(appState => appState.lootInstallationPath),
+            distinctUntilChanged(),
+            switchMap(() => ElectronUtils.invoke("app:resolveLootInstallation", {})),
+            shareReplay({ bufferSize: 1, refCount: true })
+        );
+
+        this.isLootGameSupported$ = this.activeGameDetails$.pipe(
+            map(gameDetails => GameDetails.isLootSupported(gameDetails)),
+            distinctUntilChanged()
+        );
 
         messageHandler.messages$.pipe(
             filter(message => message.id === "app:newProfile"),
@@ -1326,6 +1343,47 @@ export class ProfileManager implements OnDestroy {
                 } else {
                     return of(undefined);
                 }
+            })
+        ));
+    }
+
+    /**
+     * Sorts the active profile's plugins by running LOOT against the deployed game directory.
+     *
+     * LOOT only changes the load order, so each plugin's enabled state is left untouched.
+     */
+    public sortActivePluginsWithLoot(): Observable<unknown> {
+        const loadingIndicator = this.appManager.showLoadingIndicator("Sorting plugins with LOOT...");
+
+        return runOnce(this.activeProfile$.pipe(
+            take(1),
+            filterDefined(),
+            switchMap(profile => ElectronUtils.invoke("profile:sortPluginsWithLoot", { profile })),
+            withLatestFrom(this.activeGameDetails$),
+            switchMap(([sortedPlugins, gameDetails]) => this.reorderPlugins(
+                // Make sure the sorted order still respects the game's implicit plugin type order
+                ProfileUtils.sortPluginsByType(sortedPlugins, gameDetails?.pluginFormats)
+            )),
+            tap(() => this.snackbar.open("Plugins sorted with LOOT", "Dismiss", { duration: 3000 })),
+            catchError((err) => {
+                log.error("Failed to sort plugins with LOOT: ", err);
+
+                return this.dialogs.showError(LangUtils.getIpcErrorMessage(err));
+            }),
+            finalize(() => loadingIndicator.close())
+        ));
+    }
+
+    /** Opens the LOOT UI for the active profile's game. */
+    public launchLoot(): Observable<unknown> {
+        return runOnce(this.activeProfile$.pipe(
+            take(1),
+            filterDefined(),
+            switchMap(profile => ElectronUtils.invoke("profile:launchLoot", { profile })),
+            catchError((err) => {
+                log.error("Failed to launch LOOT: ", err);
+
+                return this.dialogs.showError(LangUtils.getIpcErrorMessage(err));
             })
         ));
     }

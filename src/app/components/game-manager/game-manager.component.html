@@ -214,6 +214,23 @@
                 </button>
             }
 
+            @if (activeGameDetails.lootGameId !== undefined) {
+                <!-- LOOT Game ID -->
+                <mat-form-field appearance="fill" [attr.subscript]="false">
+                    <mat-label>LOOT Game ID</mat-label>
+                    <input matInput
+                            name="lootGameId"
+                            type="text"
+                            [disabled]="!isCustomGameDetails"
+                            [(ngModel)]="activeGameDetails.lootGameId">
+                </mat-form-field>
+            } @else if (isCustomGameDetails && activeGameDetails.pluginFormats.length > 0) {
+                <button mat-raised-button (click)="activeGameDetails.lootGameId = ''">
+                    <mat-icon color="accent">add</mat-icon>
+                    Add LOOT Game ID
+                </button>
+            }
+
             <!-- Pinned Plugins -->
             <app-select-edit name="pinnedPlugins"
                             label="Pinned Plugins"

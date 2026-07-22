@@ -13,6 +13,11 @@ export interface GameDetails {
     pluginDataRoot?: string;
     multipleDataRoots?: boolean;
     pluginListType?: GamePluginListType;
+    /**
+     * The game's LOOT identifier (i.e. the game's LOOT folder name, as shown in LOOT's
+     * settings dialog). Games without an identifier cannot be sorted with LOOT.
+     */
+    lootGameId?: string;
     pinnedPlugins?: GameDetails.PinnedPlugin[];
     gameConfigFiles?: string[];
     scriptExtenders?: GameDetails.ScriptExtender[];
@@ -57,5 +62,9 @@ export namespace GameDetails {
 
     export function hasPluginListPath(details: GameDetails): boolean {
         return details.installations.some(installation => "pluginListPath" in installation);
+    }
+
+    export function isLootSupported(details?: GameDetails): boolean {
+        return !!details?.lootGameId;
     }
 }

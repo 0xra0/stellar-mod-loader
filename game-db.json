@@ -66,6 +66,7 @@
         ],
         "gameBinary": ["Oblivion.exe", "obse_loader.exe"],
         "pluginListType": "Gamebryo",
+        "lootGameId": "Oblivion",
         "pluginFormats": ["esm", "esp"],
         "saveFormats": ["ess"],
         "pinnedPlugins": [
@@ -132,6 +133,7 @@
         "multipleDataRoots": true,
         "gameBinary": ["OblivionRemastered.exe", "OblivionRemastered/Binaries/Win64/obse64_loader.exe"],
         "pluginListType": "Gamebryo",
+        "lootGameId": "Oblivion Remastered",
         "pluginFormats": ["esm", "esp"],
         "pluginDataRoot": "OblivionRemastered/Content/Dev/ObvData/Data",
         "saveFormats": ["sav"],
@@ -302,6 +304,7 @@
         ],
         "gameBinary": ["TESV.exe", "skse_loader.exe"],
         "pluginListType": "CreationEngine",
+        "lootGameId": "Skyrim",
         "pluginFormats": ["esm", "esp"],
         "saveFormats": ["ess"],
         "pinnedPlugins": [
@@ -362,6 +365,7 @@
         ],
         "gameBinary": ["SkyrimSE.exe", "skse64_loader.exe"],
         "pluginListType": "CreationEngine",
+        "lootGameId": "Skyrim Special Edition",
         "pluginFormats": ["esm", "esl", "esp"],
         "saveFormats": ["ess"],
         "pinnedPlugins": [
@@ -426,6 +430,7 @@
             "sksevr_loader.exe"
         ],
         "pluginListType": "CreationEngine",
+        "lootGameId": "Skyrim VR",
         "pluginFormats": [
             "esm",
             "esl",
@@ -530,6 +535,7 @@
         ],
         "gameBinary": ["Fallout3.exe", "fose_loader.exe"],
         "pluginListType": "Gamebryo",
+        "lootGameId": "Fallout3",
         "pluginFormats": ["esm", "esp"],
         "saveFormats": ["fos"],
         "pinnedPlugins": [
@@ -599,6 +605,7 @@
         ],
         "gameBinary": ["Fallout4.exe", "f4se_loader.exe"],
         "pluginListType": "CreationEngine",
+        "lootGameId": "Fallout4",
         "pluginFormats": ["esm", "esl", "esp"],
         "saveFormats": ["fos"],
         "pinnedPlugins": [
@@ -663,6 +670,7 @@
             "f4sevr_loader.exe"
         ],
         "pluginListType": "CreationEngine",
+        "lootGameId": "Fallout4VR",
         "pluginFormats": [
             "esm",
             "esl",
@@ -736,6 +744,7 @@
         ],
         "gameBinary": ["FalloutNV.exe", "nvse_loader.exe"],
         "pluginListType": "Gamebryo",
+        "lootGameId": "FalloutNV",
         "pluginFormats": ["esm", "esp"],
         "saveFormats": ["fos"],
         "pinnedPlugins": [
@@ -805,6 +814,7 @@
         ],
         "gameBinary": ["Starfield.exe", "sfse_loader.exe"],
         "pluginListType": "CreationEngine",
+        "lootGameId": "Starfield",
         "pluginFormats": ["esm", "esl", "esp"],
         "saveFormats": ["sfs"],
         "pinnedPlugins": [

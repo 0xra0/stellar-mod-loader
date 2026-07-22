@@ -45,6 +45,21 @@
         </mat-form-field>
 
         <mat-form-field appearance="fill">
+            <mat-label>LOOT Installation Path</mat-label>
+            <input #lootInstallationPathModel="ngModel"
+                   matInput
+                   type="text"
+                   name="lootInstallationPath"
+                   [(ngModel)]="formModel.lootInstallationPath"
+                   placeholder="Default: auto-detected">
+            <button matSuffix mat-icon-button type="button" (click)="chooseLootInstallationPath(lootInstallationPathModel)"
+                    matTooltip="Browse for LOOT executable">
+                <mat-icon>folder_open</mat-icon>
+            </button>
+            <mat-icon matSuffix matTooltip="Path to the LOOT executable, used to sort game plugins. Only required if LOOT is installed to a non-standard location.">help</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
             <mat-label>App Theme</mat-label>
             <mat-select name="theme" [(ngModel)]="formModel.theme">
                 @for (theme of themes; track theme) {

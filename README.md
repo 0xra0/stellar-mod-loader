@@ -2,6 +2,7 @@
 
 > **This is a fork of [lVlyke/stellar-mod-loader](https://github.com/lVlyke/stellar-mod-loader).**
 > Additional changes in this fork:
+> - **[LOOT](https://loot.github.io/) integration** for automatic plugin load order sorting
 > - Built-in support for **Cyberpunk 2077**
 > - Global **Profiles Directory** setting in App Preferences (no more per-profile root path overrides)
 > - Bundled ALSA version wrapper to eliminate startup warnings on Arch Linux and other non-Ubuntu distributions
@@ -15,6 +16,7 @@ Stellar is a mod manager for Windows and Linux that supports games including Fal
 * **Base profiles** allows for easily syncing mods between different devices, or VR and non-VR versions of games.
 * **Root mod** support enables management of ENBs, script extenders, and other injectors.
 * **Custom game support** allows Stellar to work with many games.
+* **LOOT integration** for automatically sorting your plugin load order.
 * **Cross-platform**: Native clients for Windows and Linux (including Steam Deck).
 * Per-profile management of config files, save files, and archive invalidation.
 * Support for FOMOD installers.
@@ -45,10 +47,15 @@ Stellar currently has built-in support the following games:
 
 Many other games are supported with **[custom game support](#custom-games)**.
 
+All of the above except Cyberpunk 2077 can have their plugin load order sorted with **[LOOT](#loot)**.
+
 # Installation
 
 > [!IMPORTANT]
 > [7-Zip](https://www.7-zip.org/) must be installed to use Stellar.
+
+> [!NOTE]
+> [LOOT](https://loot.github.io/) is optional. Install it if you want Stellar to [sort your plugin load order](#loot) automatically.
 
 To install Stellar, simply download the latest release from the [releases page](https://github.com/0xra0/stellar-mod-loader/releases) and extract the archive to a folder of your choice.
 
@@ -88,6 +95,7 @@ To install Stellar, simply download the latest release from the [releases page](
 >   * [**Managing plugins**](#game-plugins)
 >   * [**Plugin type promotion**](#plugin-type-promotion)
 >   * [**External plugin files**](#external-plugins)
+>   * [**Sort plugins with LOOT**](#loot)
 >   * [**Backup/restore load order**](#backuprestore-plugin-order)
 > * [**Config file management**](#config-file-management)
 >   * [**Backup/restore config files**](#backuprestore-config-files)
@@ -328,6 +336,21 @@ Most games have rules regarding the load order of different types of plugins. Fo
 
 External game plugin management is optional for some games and is required for others. For games where external plugin management is optional, it can be enabled or disabled by pressing the "Manage External Plugins" button at the top left of the plugins list. When enabled, all external game plugin files will be shown in the list and can be re-ordered alongside profile-managed plugins.
 
+### Sort plugins with LOOT <a name="loot"></a>
+
+Stellar can sort your plugin load order using [LOOT](https://loot.github.io/) (the Load Order Optimisation Tool). LOOT determines a load order for your plugins using a curated masterlist of mod metadata, resolving the plugin dependencies and conflicts that it knows about.
+
+LOOT is a separate application that must be [installed](https://loot.github.io/) first. Stellar looks for LOOT in the standard installation locations and on your `PATH`; if you installed it elsewhere, set the **LOOT Installation Path** in **File > Preferences**.
+
+When the active profile's game is supported by LOOT, two buttons appear at the top right of the plugins list:
+
+* **Sort Plugins with LOOT** runs LOOT against your game directory and applies the resulting load order to your profile's plugin list.
+* **Open LOOT** opens the LOOT app for the active profile's game, where you can review LOOT's messages, edit plugin metadata, and create your own load order rules.
+
+Since LOOT sorts the plugins that are present in your game's data directory, **your profile must be deployed before you can sort it**. The sort button remains disabled until the profile is deployed. LOOT only changes the load order — it never enables or disables plugins, so your plugin selection is left untouched. Any plugins that LOOT doesn't report on (such as plugins that aren't currently deployed) keep their existing position in the list.
+
+LOOT supports Oblivion, Oblivion Remastered, Skyrim (LE/SE/VR), Fallout 3, Fallout: New Vegas, Fallout 4 (and VR), and Starfield. For [custom games](#custom-games), you can enable sorting by setting the **LOOT Game ID** field in the game manager to the game's LOOT folder name, as shown in LOOT's settings dialog.
+
 ### Backup/restore plugin order
 
 You can backup and restore the plugin load order using the buttons at the top right of the plugins list. Selecting the "Create Plugin Backup" option will allow you to create a new plugin order backup. Selecting the "Restore Plugin Backup" option will show a list of all available plugin order backups that can be restored. You can also export the plugin order in a plugins.txt-compatible format using the "Export Plugins List" button.
@@ -484,6 +507,10 @@ Whether or not plugin management is enabled. Only disable this if you do not wan
 ### Steam installation directory
 
 Your Steam installation directory. This only needs to be specified if Steam is installed in a non-standard location.
+
+### LOOT installation path
+
+The path to the [LOOT](https://loot.github.io/) executable, used to [sort your plugin load order](#loot). This only needs to be specified if LOOT is installed in a non-standard location; otherwise Stellar detects it automatically.
 
 ### App theme
 

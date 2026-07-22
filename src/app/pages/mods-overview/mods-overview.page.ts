@@ -47,6 +47,7 @@ import { AppIsFullProfilePipe } from "../../pipes/is-full-profile.pipe";
 import { AppProfileBackupListComponent } from "../../components/profile-backup-list";
 import { AppStateBehaviorManager } from "../../services/app-state-behavior-manager";
 import { AppExternalUrlComponent } from "../../components/external-url";
+import { LootInstallationInfo } from "../../models/loot-installation-info";
 
 @Component({
     selector: "app-mods-overview-page",
@@ -108,6 +109,8 @@ export class AppModsOverviewPage extends BasePage {
     public readonly isManageConfigFiles$: Observable<boolean>;
     public readonly isManageSaveFiles$: Observable<boolean>;
     public readonly activeProfilePlugins$: Observable<GamePluginProfileRef[] | undefined>;
+    public readonly lootInstallation$: Observable<LootInstallationInfo>;
+    public readonly isLootGameSupported$: Observable<boolean>;
 
     @AsyncState()
     public readonly profiles!: AppProfile.Description[];
@@ -132,6 +135,12 @@ export class AppModsOverviewPage extends BasePage {
 
     @AsyncState()
     public readonly activeProfilePlugins?: GamePluginProfileRef[];
+
+    @AsyncState()
+    public readonly lootInstallation?: LootInstallationInfo;
+
+    @AsyncState()
+    public readonly isLootGameSupported!: boolean;
 
     @ViewChild("currentProfileSelect")
     @DeclareState()
@@ -213,6 +222,8 @@ export class AppModsOverviewPage extends BasePage {
         this.isManageConfigFiles$ = store.select(ActiveProfileState.isManageConfigFiles);
         this.isManageSaveFiles$ = store.select(ActiveProfileState.isManageSaveFiles);
         this.activeProfilePlugins$ = store.select(ActiveProfileState.getPlugins);
+        this.lootInstallation$ = profileManager.lootInstallation$;
+        this.isLootGameSupported$ = profileManager.isLootGameSupported$;
 
         stateRef.get("currentProfileSelect").pipe(
             filterDefined(),
@@ -322,6 +333,25 @@ export class AppModsOverviewPage extends BasePage {
             OverlayHelpers.ConnectionPositions.contextMenu,
             { managed: false }
         );
+    }
+
+    protected get canSortPluginsWithLoot(): boolean {
+        return this.isLootGameSupported
+            && !!this.lootInstallation?.found
+            && this.isProfileDeployed
+            && !this.activeProfile?.locked;
+    }
+
+    protected get lootSortTooltip(): string {
+        if (!this.lootInstallation?.found) {
+            return "Sort Plugins with LOOT (LOOT could not be found; set its location in Preferences)";
+        }
+
+        if (!this.isProfileDeployed) {
+            return "Sort Plugins with LOOT (deploy the profile first)";
+        }
+
+        return "Sort Plugins with LOOT";
     }
 
     protected showProfileMgmtMenu($event: MouseEvent): void {

@@ -67,6 +67,26 @@ export namespace AppConstants {
     export const STEAM_DEFAULT_INSTALL_DIRS_LINUX = [
         "~/.local/share/Steam"
     ];
+    export const LOOT_BINARY_NAMES = [
+        "loot",
+        "LOOT",
+        "LOOT.exe"
+    ];
+    export const LOOT_DEFAULT_INSTALL_PATHS_WINDOWS = [
+        "%PROGRAMFILES%\\LOOT\\LOOT.exe",
+        "%PROGRAMFILES(X86)%\\LOOT\\LOOT.exe",
+        "%LOCALAPPDATA%\\Programs\\LOOT\\LOOT.exe"
+    ];
+    export const LOOT_DEFAULT_INSTALL_PATHS_LINUX = [
+        "/usr/bin/loot",
+        "/usr/local/bin/loot",
+        // Flatpak installs export a wrapper script that can be run directly
+        "/var/lib/flatpak/exports/bin/io.github.loot.loot",
+        "~/.local/share/flatpak/exports/bin/io.github.loot.loot"
+    ];
+    /** Sorting requires LOOT to (re)download its masterlists, so allow plenty of time. */
+    export const LOOT_SORT_TIMEOUT_MS = 10 * 60 * 1000;
+    export const LOOT_LOAD_ORDER_FILE = "loadorder.txt";
     export const STEAM_COMPAT_DATA_ROOT = "steamapps/compatdata";
     export const STEAM_COMPAT_STEAMUSER_DIR = "pfx/drive_c/users/steamuser";
     export const STEAM_USERDATA_DIR = "userdata";

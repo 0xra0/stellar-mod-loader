@@ -8,6 +8,7 @@ import { AppDataManager } from "./services/app-data-manager";
 import { ProfileDataManager } from "./services/profile-data-manager";
 import { ProfileDeploymentManager } from "./services/profile-deployment-manager";
 import { ProfileModManager } from "./services/profile-mod-manager";
+import { LootManager } from "./services/loot-manager";
 import { RendererEventHandler } from "./services/renderer-event-handler";
 
 // TODO - Figure out how to import runtime dependencies below without CommonJS via angular.json:
@@ -27,6 +28,7 @@ export class ElectronApp {
     private readonly _profileDataManager = new ProfileDataManager(this);
     private readonly _profileModManager = new ProfileModManager(this);
     private readonly _profileDeploymentManager = new ProfileDeploymentManager(this);
+    private readonly _lootManager = new LootManager(this);
     private readonly _rendererEventHandler: RendererEventHandler;
     private _mainWindow?: Electron.BrowserWindow;
     private _menu: Electron.Menu;
@@ -112,6 +114,10 @@ export class ElectronApp {
 
     public get profileDeploymentManager(): ProfileDeploymentManager {
         return this._profileDeploymentManager;
+    }
+
+    public get lootManager(): LootManager {
+        return this._lootManager;
     }
 
     public showAppAboutInfo() {

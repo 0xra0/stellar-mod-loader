@@ -121,6 +121,10 @@ export class AppState {
             state.steamInstallationDir = settings.steamInstallationDir;
         }
 
+        if (settings.lootInstallationPath !== undefined) {
+            state.lootInstallationPath = settings.lootInstallationPath;
+        }
+
         if (settings.steamCompatDataRoot !== undefined) {
             state.steamCompatDataRoot = settings.steamCompatDataRoot;
         }

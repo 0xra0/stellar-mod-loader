@@ -25,6 +25,19 @@ export namespace LangUtils {
             .replace(/[/\\]/g, sep);
     }
 
+    /**
+     * Extracts the underlying error message from an error thrown by an IPC message handler,
+     * discarding the wrapper text that Electron prepends to it.
+     */
+    export function getIpcErrorMessage(error: unknown): string {
+        const message = error instanceof Error ? error.message : String(error);
+
+        return message
+            .replace(/^Error invoking remote method '[^']*':\s*/, "")
+            .replace(/^(Uncaught )?Error:\s*/, "")
+            .trim();
+    }
+
     export function compareVersions(a: string, b: string): number {
         if (a.startsWith(b + "-")) {
             return -1;

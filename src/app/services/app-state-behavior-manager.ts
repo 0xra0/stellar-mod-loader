@@ -430,6 +430,7 @@ export class AppStateBehaviorManager {
             verifyProfileOnStart: appData.verifyProfileOnStart,
             checkLatestVersionOnStart: appData.checkLatestVersionOnStart,
             steamInstallationDir: appData.steamInstallationDir,
+            lootInstallationPath: appData.lootInstallationPath,
             steamCompatDataRoot: appData.steamCompatDataRoot,
             logPanelEnabled: appData.logPanelEnabled,
             customGameDb: appData.customGameDb,

@@ -13,6 +13,7 @@ export interface AppData {
     modListColumns?: string[];
     deployInProgress?: boolean;
     steamInstallationDir?: string;
+    lootInstallationPath?: string;
     logPanelEnabled?: boolean;
     customGameDb?: GameDatabase;
     lastSteamUserId?: string;

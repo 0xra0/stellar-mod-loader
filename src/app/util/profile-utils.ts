@@ -26,6 +26,27 @@ export namespace ProfileUtils {
         return refType ? pluginTypeOrder.indexOf(refType.toLowerCase()) : undefined;
     }
 
+    /** Stably sorts `plugins` so that they respect the game's implicit plugin type order. */
+    export function sortPluginsByType(
+        plugins: GamePluginProfileRef[],
+        pluginTypeOrder?: string[]
+    ): GamePluginProfileRef[] {
+        if (!pluginTypeOrder) {
+            return plugins;
+        }
+
+        return plugins.slice(0).sort((aRef, bRef) => {
+            const aIndex = getPluginTypeIndex(aRef, pluginTypeOrder),
+                  bIndex = getPluginTypeIndex(bRef, pluginTypeOrder);
+
+            if (aIndex !== undefined && bIndex !== undefined) {
+                return aIndex - bIndex;
+            } else {
+                return 0;
+            }
+        });
+    }
+
     export function isRelevantDefaultGameAction(profile: AppProfile, action: GameAction): boolean {
         // Hide default actions with same name as custom actions
         return !profile.customGameActions?.some(customAction => customAction.name === action.name);

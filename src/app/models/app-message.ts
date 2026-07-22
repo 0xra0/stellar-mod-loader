@@ -16,6 +16,7 @@ import { AppWarnings } from "./app-warnings";
 import { ExportedGameDetails, GameDetails } from "./game-details";
 import { ModOverwriteFiles } from "./mod-overwrite-files";
 import { AppPlatform } from "./app-platform";
+import { LootInstallationInfo } from "./loot-installation-info";
 
 export type AppMessage
     = AppMessage.AppMessage
@@ -106,6 +107,12 @@ export namespace AppMessage {
     export interface Verify7ZipExists extends Base {
         id: `${Prefix}:verify7ZipExists`;
         result: boolean;
+    }
+
+    export interface ResolveLootInstallation extends Base {
+        id: `${Prefix}:resolveLootInstallation`;
+        data: {};
+        result: LootInstallationInfo;
     }
 
     export interface OpenFile extends Base {
@@ -308,6 +315,7 @@ export namespace AppMessage {
                            | ChooseFilePath
                            | VerifyPathExists
                            | Verify7ZipExists
+                           | ResolveLootInstallation
                            | OpenFile
                            | LoadProfileList
                            | LoadSettings
@@ -706,6 +714,21 @@ export namespace AppMessage {
         result: GameAction[];
     }
 
+    export interface SortPluginsWithLoot extends Base {
+        id: `${ProfileMessage.Prefix}:sortPluginsWithLoot`;
+        data: {
+            profile: AppProfile;
+        };
+        result: GamePluginProfileRef[];
+    }
+
+    export interface LaunchLoot extends Base {
+        id: `${ProfileMessage.Prefix}:launchLoot`;
+        data: {
+            profile: AppProfile;
+        };
+    }
+
     export interface OpenProfileConfigFile extends Base {
         id: `${ProfileMessage.Prefix}:openProfileConfigFile`;
         data: {
@@ -851,6 +874,8 @@ export namespace AppMessage {
                                | RunGameAction
                                | AddGameActionToSteam
                                | ResolveDefaultGameActions
+                               | SortPluginsWithLoot
+                               | LaunchLoot
                                | OpenProfileConfigFile
                                | DeleteProfileConfigFile
                                | ReadConfigFile
@@ -877,6 +902,7 @@ export namespace AppMessage {
         "app:chooseFilePath",
         "app:verifyPathExists",
         "app:verify7ZipExists",
+        "app:resolveLootInstallation",
         "app:openFile",
         "app:loadProfileList",
         "app:loadSettings",
@@ -949,6 +975,8 @@ export namespace AppMessage {
         "profile:runGameAction",
         "profile:addGameActionToSteam",
         "profile:resolveDefaultGameActions",
+        "profile:sortPluginsWithLoot",
+        "profile:launchLoot",
         "profile:openProfileConfigFile",
         "profile:deleteProfileConfigFile",
         "profile:readConfigFile",

@@ -304,18 +304,7 @@ export class ActiveProfileState {
         orderedPlugins = uniqBy(orderedPlugins, "plugin");
 
         // Sort plugins by type order (if required)
-        if (pluginTypeOrder) {
-            orderedPlugins = orderedPlugins.sort((aRef, bRef) => {
-                const aIndex = ProfileUtils.getPluginTypeIndex(aRef, pluginTypeOrder!),
-                      bIndex = ProfileUtils.getPluginTypeIndex(bRef, pluginTypeOrder!);
-
-                if (aIndex !== undefined && bIndex !== undefined) {
-                    return aIndex - bIndex;
-                } else {
-                    return 0;
-                }
-            });
-        }
+        orderedPlugins = ProfileUtils.sortPluginsByType(orderedPlugins, pluginTypeOrder);
 
         state.plugins = orderedPlugins;
         context.setState(state);

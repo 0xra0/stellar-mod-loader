@@ -17,6 +17,7 @@ import type { AppDataManager } from "./app-data-manager";
 import type { ProfileDataManager } from "./profile-data-manager";
 import type { ProfileModManager } from "./profile-mod-manager";
 import type { ProfileDeploymentManager } from "./profile-deployment-manager";
+import type { LootManager } from "./loot-manager";
 import { AppConstants } from "../constants";
 import { PathUtils } from "../util/path-utils";
 import { BinUtils } from "../util/bin-utils";
@@ -153,6 +154,13 @@ export class RendererEventHandler {
             } catch (_err) {
                 return false;
             }
+        });
+
+        ipcMain.handle("app:resolveLootInstallation", async (
+            _event: Electron.IpcMainInvokeEvent,
+            _data: AppMessageData<"app:resolveLootInstallation">
+        ) => {
+            return this.lootManager.resolveLootInstallation();
         });
 
         ipcMain.handle("app:openFile", async (
@@ -1100,6 +1108,20 @@ export class RendererEventHandler {
             return this.profileDataManager.resolveDefaultGameActions(profile);
         });
 
+        ipcMain.handle("profile:sortPluginsWithLoot", async (
+            _event: Electron.IpcMainInvokeEvent,
+            { profile }: AppMessageData<"profile:sortPluginsWithLoot">
+        ) => {
+            return this.lootManager.sortProfilePlugins(profile);
+        });
+
+        ipcMain.handle("profile:launchLoot", async (
+            _event: Electron.IpcMainInvokeEvent,
+            { profile }: AppMessageData<"profile:launchLoot">
+        ) => {
+            return this.lootManager.launchLoot(profile);
+        });
+
         ipcMain.handle("profile:openProfileConfigFile", async (
             _event: Electron.IpcMainInvokeEvent,
             {
@@ -1282,5 +1304,9 @@ export class RendererEventHandler {
 
     private get profileDeploymentManager(): ProfileDeploymentManager {
         return this.app.profileDeploymentManager;
+    }
+
+    private get lootManager(): LootManager {
+        return this.app.lootManager;
     }
 }

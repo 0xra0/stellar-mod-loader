@@ -82,4 +82,11 @@ export class AppPreferencesComponent extends BaseComponent {
             tap((directory) => ngModel.control.setValue(directory))
         )).subscribe();
     }
+
+    public chooseLootInstallationPath(ngModel: NgModel): void {
+        runOnce(ElectronUtils.chooseFilePath(ngModel.value || undefined).pipe(
+            filterDefined(),
+            tap((filePath) => ngModel.control.setValue(filePath))
+        )).subscribe();
+    }
 }

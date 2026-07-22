@@ -38,6 +38,10 @@
           },
           "type": "array"
         },
+        "lootGameId": {
+          "description": "The game's LOOT identifier (i.e. the game's LOOT folder name, as shown in LOOT's settings dialog). Games without an identifier cannot be sorted with LOOT.",
+          "type": "string"
+        },
         "multipleDataRoots": {
           "type": "boolean"
         },
@@ -199,3 +203,4 @@
     }
   }
 }
+
